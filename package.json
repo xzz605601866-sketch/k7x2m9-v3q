@@ -1,0 +1,14 @@
+{
+  "name": "chikan-christmas-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "赤坎古镇圣诞点灯仪式 · Three.js 互动微缩夜景",
+  "scripts": {
+    "start": "node serve.mjs",
+    "dev": "node serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
