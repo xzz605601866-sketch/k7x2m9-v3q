@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赤坎古镇 · 圣诞点灯仪式 | Chikan Christmas</title>
+  <meta name="description" content="赤坎古镇圣诞点灯仪式 · 岭南侨乡 3D 互动微缩场景" />
+  <meta name="theme-color" content="#050b16" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b16'/%3E%3Cpath d='M32 11l5.2 13.2L51 26l-9.6 8.4L44 48 32 40.6 20 48l2.6-13.6L13 26l13.8-1.8z' fill='%23e8c88a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="scene-root">
+    <canvas id="scene"></canvas>
+  </div>
+
+  <!-- 画面暗角与色调，纯 CSS 叠加 -->
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- 加载页 -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-ornament">
+        <span class="loader-star">✦</span>
+      </div>
+      <h1 class="loader-title">赤坎古镇</h1>
+      <p class="loader-sub">Christmas Lighting Ceremony</p>
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+      <p class="loader-tip">正在点亮侨乡的夜 …</p>
+    </div>
+  </div>
+
+  <!-- 标题 -->
+  <header class="hud hud-title">
+    <div class="title-eyebrow"><span></span>CHIKAN ANCIENT TOWN<span></span></div>
+    <h1>赤坎古镇<span class="dot">·</span>圣诞点灯仪式</h1>
+    <p class="subtitle">岭南侨乡 · 万家灯火 · 今夜为你点亮</p>
+  </header>
+
+  <!-- 右侧标注 -->
+  <aside class="hud hud-plaques">
+    <div class="plaque" data-anchor="clock"><i></i><b>钟楼</b><small>CLOCK TOWER</small></div>
+    <div class="plaque" data-anchor="tree"><i></i><b>圣诞广场</b><small>CHRISTMAS PLAZA</small></div>
+    <div class="plaque" data-anchor="tower"><i></i><b>碉楼</b><small>DIAOLOU</small></div>
+  </aside>
+
+  <!-- 底部操作区 -->
+  <footer class="hud hud-dock">
+    <div class="hint">
+      <span class="mouse"><i class="wheel"></i></span>
+      <span>拖拽旋转 · 滚轮缩放 · 双击复位</span>
+    </div>
+    <div class="actions">
+      <button id="btn-ceremony" class="btn btn-primary" type="button">
+        <span class="btn-icon">✦</span><span class="btn-label">点亮圣诞树</span>
+      </button>
+      <button id="btn-snow" class="btn btn-ghost is-active" type="button">
+        <span class="btn-icon">❄</span><span class="btn-label">雪</span>
+      </button>
+      <button id="btn-reset" class="btn btn-ghost" type="button">
+        <span class="btn-icon">↺</span><span class="btn-label">复位视角</span>
+      </button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
